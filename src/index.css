@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Matemática Completa para o ENEM - Design System
+  Professor Eduardo Ribeiro
+  
+  A modern educational platform with academic trust + energetic motivation
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Primary - Deep Academic Blue */
+    --primary: 220 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Soft Blue Gray */
+    --secondary: 215 25% 92%;
+    --secondary-foreground: 220 40% 20%;
+    
+    /* Accent - Vibrant Orange (motivation/energy) */
+    --accent: 24 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Background layers */
+    --background: 220 30% 98%;
+    --foreground: 220 40% 13%;
+    
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 13%;
+    
+    /* Muted */
+    --muted: 215 25% 94%;
+    --muted-foreground: 220 15% 45%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 13%;
+    
+    /* Border & Input */
+    --border: 215 25% 88%;
+    --input: 215 25% 88%;
+    --ring: 220 70% 45%;
+    
+    /* Destructive (errors) */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Success (correct answers) */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Premium/Gold */
+    --premium: 45 93% 47%;
+    --premium-foreground: 45 93% 15%;
+    
+    /* Progress colors */
+    --progress-bg: 215 25% 92%;
+    --progress-fill: 220 70% 45%;
+    
+    /* Gamification */
+    --streak: 24 95% 55%;
+    --xp: 142 70% 45%;
+    --badge: 280 70% 55%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 70% 45%) 0%, hsl(240 70% 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(24 95% 55%) 0%, hsl(35 95% 60%) 100%);
+    --gradient-premium: linear-gradient(135deg, hsl(45 93% 47%) 0%, hsl(35 95% 55%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(142 70% 45%) 0%, hsl(160 70% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 15%) 0%, hsl(220 70% 35%) 50%, hsl(240 60% 45%) 100%);
+    --gradient-card-hover: linear-gradient(180deg, transparent 0%, hsl(220 70% 45% / 0.05) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(220 40% 13% / 0.05);
+    --shadow-md: 0 4px 12px hsl(220 40% 13% / 0.08);
+    --shadow-lg: 0 8px 30px hsl(220 40% 13% / 0.12);
+    --shadow-xl: 0 20px 50px hsl(220 40% 13% / 0.15);
+    --shadow-glow: 0 0 40px hsl(220 70% 45% / 0.2);
+    --shadow-accent: 0 4px 20px hsl(24 95% 55% / 0.25);
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 40% 13%;
+    --sidebar-primary: 220 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 94%;
+    --sidebar-accent-foreground: 220 40% 13%;
+    --sidebar-border: 215 25% 88%;
+    --sidebar-ring: 220 70% 45%;
+  }
+
+  .dark {
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 215 25% 92%;
+    
+    --accent: 24 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --background: 220 40% 8%;
+    --foreground: 215 25% 92%;
+    
+    --card: 220 35% 12%;
+    --card-foreground: 215 25% 92%;
+    
+    --muted: 220 30% 18%;
+    --muted-foreground: 215 20% 55%;
+    
+    --popover: 220 35% 12%;
+    --popover-foreground: 215 25% 92%;
+    
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 220 70% 55%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 60% 50%;
+    --success-foreground: 0 0% 100%;
+    
+    --sidebar-background: 220 35% 10%;
+    --sidebar-foreground: 215 25% 92%;
+    --sidebar-primary: 220 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 215 25% 92%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 220 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Topic Cards */
+  .topic-card {
+    @apply relative overflow-hidden rounded-2xl bg-card p-6 transition-all duration-300;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .topic-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: var(--gradient-card-hover);
+  }
+  
+  .topic-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Premium Badge */
+  .premium-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+    background: var(--gradient-premium);
+    color: hsl(var(--premium-foreground));
+  }
+  
+  /* Progress Ring */
+  .progress-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+  
+  .progress-ring__circle {
+    stroke: hsl(var(--progress-bg));
+    fill: transparent;
+    stroke-width: 6;
+  }
+  
+  .progress-ring__progress {
+    stroke: hsl(var(--primary));
+    fill: transparent;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset 0.5s ease-out;
+  }
+  
+  /* Stat Card */
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl bg-card p-5;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .stat-card::after {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-1 rounded-b-xl;
+    background: var(--gradient-primary);
+  }
+  
+  /* Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Animated Button */
+  .btn-animated {
+    @apply relative overflow-hidden;
+  }
+  
+  .btn-animated::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(90deg, transparent 0%, hsl(0 0% 100% / 0.1) 50%, transparent 100%);
+  }
+  
+  .btn-animated:hover::before {
+    @apply opacity-100;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  /* Lock Overlay for Premium Content */
+  .locked-overlay {
+    @apply absolute inset-0 flex items-center justify-center rounded-2xl backdrop-blur-sm;
+    background: hsl(220 40% 13% / 0.7);
+  }
+  
+  /* Streak Badge */
+  .streak-badge {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 font-semibold;
+    background: var(--gradient-accent);
+    color: hsl(var(--accent-foreground));
+    box-shadow: var(--shadow-accent);
+  }
+  
+  /* Math Formula Style */
+  .math-formula {
+    @apply inline-block rounded-lg bg-muted px-4 py-2 font-mono text-sm;
+  }
+  
+  /* Timer */
+  .timer-display {
+    @apply inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2 font-mono text-xl font-bold tabular-nums;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .timer-display.warning {
+    @apply text-warning;
+    animation: pulse 1s infinite;
+  }
+  
+  .timer-display.danger {
+    @apply text-destructive;
+    animation: pulse 0.5s infinite;
+  }
+}
+
+@layer utilities {
+  /* Glass Effect */
+  .glass {
+    @apply backdrop-blur-md;
+    background: hsl(0 0% 100% / 0.8);
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--shadow-accent);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

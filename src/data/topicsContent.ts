@@ -1,0 +1,498 @@
+export interface TopicContent {
+  title: string;
+  description: string;
+  percentage: number;
+  theory: string[];
+  summary: string[];
+  solvedExamples: Array<{
+    year: number;
+    statement: string;
+    solution: string;
+    answer: string;
+  }>;
+  isPremium: boolean;
+  relatedTopics: string[];
+  estimatedTime: string;
+  questionsCount: number;
+}
+
+export const topicsContent: Record<string, TopicContent> = {
+  "geometria-plana": {
+    title: "Geometria Plana",
+    description: "Estudo das figuras planas, suas propriedades e relações métricas",
+    percentage: 18,
+    isPremium: false,
+    estimatedTime: "3-4 horas",
+    questionsCount: 45,
+    relatedTopics: ["geometria-espacial", "trigonometria"],
+    theory: [
+      "**Triângulos**: Um triângulo é um polígono de três lados. A soma dos ângulos internos de qualquer triângulo é sempre 180°. O Teorema de Pitágoras estabelece que, em um triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c². Os triângulos podem ser classificados quanto aos lados (equilátero, isósceles, escaleno) e quanto aos ângulos (acutângulo, retângulo, obtusângulo).",
+      "**Quadriláteros**: São polígonos de quatro lados. A soma dos ângulos internos é sempre 360°. Os principais tipos são: **Quadrado** (4 lados iguais e 4 ângulos retos), **Retângulo** (lados opostos iguais e 4 ângulos retos), **Paralelogramo** (lados opostos paralelos e iguais), **Losango** (4 lados iguais, diagonais perpendiculares) e **Trapézio** (apenas um par de lados paralelos).",
+      "**Círculos e Circunferências**: A circunferência é o conjunto de pontos equidistantes de um centro. O círculo é a região limitada pela circunferência. Elementos importantes: raio (r), diâmetro (d = 2r), corda, arco, setor circular. Fórmulas essenciais: Comprimento da circunferência = 2πr, Área do círculo = πr². O comprimento de um arco de θ graus é (θ/360) × 2πr.",
+      "**Semelhança de Triângulos**: Dois triângulos são semelhantes quando possuem os três ângulos respectivamente congruentes (AA, LAL, LLL). Nesse caso, os lados correspondentes são proporcionais: a/a' = b/b' = c/c' = k (razão de semelhança). Este conceito é fundamental para resolver questões envolvendo sombras, espelhos, escalas e medição indireta de alturas.",
+      "**Área das Principais Figuras Planas**:\n• Triângulo = (base × altura) / 2\n• Retângulo = base × altura\n• Quadrado = lado²\n• Paralelogramo = base × altura\n• Trapézio = [(base maior + base menor) × altura] / 2\n• Losango = (diagonal maior × diagonal menor) / 2\n• Círculo = πr²\n• Setor circular = (θ/360) × πr²",
+      "**Teorema de Tales**: Se um feixe de retas paralelas é cortado por duas transversais, então os segmentos determinados em uma das transversais são proporcionais aos segmentos correspondentes determinados na outra. Este teorema é muito utilizado em questões de proporção e divisão de segmentos.",
+      "**Relações Métricas no Triângulo Retângulo**: Além do Teorema de Pitágoras, temos: h² = m × n (altura relativa à hipotenusa), b² = a × m e c² = a × n (projeções dos catetos), onde a é a hipotenusa, b e c são catetos, h é a altura relativa à hipotenusa, e m e n são as projeções.",
+    ],
+    summary: [
+      "Teorema de Pitágoras: a² = b² + c² (válido apenas para triângulos retângulos)",
+      "Soma dos ângulos internos: triângulo = 180°, quadrilátero = 360°",
+      "Área do triângulo = (base × altura) / 2",
+      "Área do círculo = πr², Perímetro = 2πr",
+      "Triângulos semelhantes: lados proporcionais (razão k), áreas proporcionais (razão k²)",
+      "Teorema de Tales: retas paralelas cortam transversais em segmentos proporcionais",
+      "Área do trapézio = [(B + b) × h] / 2",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Um terreno retangular tem 30 metros de comprimento e 20 metros de largura. Para cercar todo o terreno, quantos metros de cerca serão necessários? E qual é a área desse terreno?",
+        solution: "Perímetro do retângulo = 2 × (comprimento + largura)\nPerímetro = 2 × (30 + 20)\nPerímetro = 2 × 50 = 100 metros de cerca\n\nÁrea do retângulo = comprimento × largura\nÁrea = 30 × 20 = 600 m²",
+        answer: "100 metros de cerca e 600 m² de área",
+      },
+      {
+        year: 2022,
+        statement: "Uma escada de 5 metros está apoiada em uma parede, com seu pé a 3 metros da base da parede. A que altura a escada toca a parede?",
+        solution: "Aplicando o Teorema de Pitágoras:\nescada² = distância² + altura²\n5² = 3² + h²\n25 = 9 + h²\nh² = 25 - 9 = 16\nh = √16 = 4 metros",
+        answer: "4 metros",
+      },
+      {
+        year: 2021,
+        statement: "Uma pessoa de 1,80 m de altura projeta uma sombra de 2,40 m. No mesmo instante, uma árvore projeta uma sombra de 8 m. Qual é a altura da árvore?",
+        solution: "Por semelhança de triângulos (mesmo ângulo do sol):\naltura pessoa / sombra pessoa = altura árvore / sombra árvore\n1,80 / 2,40 = h / 8\n1,80 × 8 = 2,40 × h\n14,40 = 2,40h\nh = 14,40 / 2,40 = 6 metros",
+        answer: "6 metros",
+      },
+    ],
+  },
+  "porcentagem": {
+    title: "Porcentagem e Juros",
+    description: "Cálculos envolvendo porcentagem, juros simples e compostos",
+    percentage: 15,
+    isPremium: false,
+    estimatedTime: "2-3 horas",
+    questionsCount: 38,
+    relatedTopics: ["razao-proporcao", "funcoes"],
+    theory: [
+      "**Conceito de Porcentagem**: Porcentagem é uma razão centesimal, ou seja, representa partes de 100. O símbolo % significa 'por cento'. Por exemplo, 25% = 25/100 = 0,25 = 1/4. A porcentagem pode ser expressa como fração, decimal ou razão.",
+      "**Cálculo de Porcentagem**: Para calcular x% de um valor V, basta multiplicar: (x/100) × V ou x% × V. Exemplos práticos: 30% de 200 = 0,30 × 200 = 60; 15% de 80 = 0,15 × 80 = 12. Para descobrir que porcentagem A representa de B: (A/B) × 100%.",
+      "**Aumentos Percentuais**: Quando um valor sofre aumento de p%, o valor final é: V_final = V_inicial × (1 + p/100). O fator (1 + p/100) é chamado de fator de aumento. Exemplo: aumento de 20% → multiplica-se por 1,20. Aumentos sucessivos: multiplica-se os fatores.",
+      "**Descontos Percentuais**: Quando um valor sofre desconto de p%, o valor final é: V_final = V_inicial × (1 - p/100). O fator (1 - p/100) é chamado de fator de desconto. Exemplo: desconto de 15% → multiplica-se por 0,85. Descontos sucessivos NÃO se somam, multiplicam-se os fatores.",
+      "**Juros Simples**: O juro é calculado sempre sobre o capital inicial. Fórmula: J = C × i × t, onde J = juros, C = capital inicial, i = taxa (na forma decimal), t = tempo. Montante: M = C + J = C × (1 + i × t). A taxa e o tempo devem estar na mesma unidade.",
+      "**Juros Compostos**: O juro é calculado sobre o montante do período anterior (juros sobre juros). Fórmula: M = C × (1 + i)^t, onde M = montante final, C = capital inicial, i = taxa por período, t = número de períodos. Para encontrar os juros: J = M - C.",
+      "**Comparação Juros Simples × Compostos**: Para t = 1, os montantes são iguais. Para t > 1, juros compostos rendem mais. O crescimento dos juros simples é linear (PA), enquanto juros compostos é exponencial (PG). No ENEM, é comum comparar as duas modalidades.",
+    ],
+    summary: [
+      "x% de V = (x/100) × V = 0,0x × V",
+      "Aumento de p%: valor final = valor × (1 + p/100)",
+      "Desconto de p%: valor final = valor × (1 - p/100)",
+      "Aumentos/descontos sucessivos: multiplica-se os fatores",
+      "Juros simples: J = C × i × t | M = C(1 + it)",
+      "Juros compostos: M = C × (1 + i)^t",
+      "Para descobrir % que A é de B: (A/B) × 100",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Um produto custa R$ 150,00. Se ele tiver um desconto de 20%, qual será o preço final?",
+        solution: "Método 1 - Calculando o desconto:\nDesconto = 150 × 0,20 = R$ 30,00\nPreço final = 150 - 30 = R$ 120,00\n\nMétodo 2 - Usando fator de desconto:\nFator = 1 - 0,20 = 0,80\nPreço final = 150 × 0,80 = R$ 120,00",
+        answer: "R$ 120,00",
+      },
+      {
+        year: 2022,
+        statement: "Um capital de R$ 2.000,00 foi aplicado a juros simples durante 3 anos, a uma taxa de 5% ao ano. Qual o montante final?",
+        solution: "Dados: C = 2000, i = 5% = 0,05, t = 3 anos\n\nJuros: J = C × i × t\nJ = 2000 × 0,05 × 3\nJ = 2000 × 0,15 = R$ 300,00\n\nMontante: M = C + J\nM = 2000 + 300 = R$ 2.300,00",
+        answer: "R$ 2.300,00",
+      },
+      {
+        year: 2021,
+        statement: "O preço de um produto aumentou 10% e, depois, sofreu um novo aumento de 20%. Qual foi o aumento total em relação ao preço original?",
+        solution: "Fator do 1º aumento: 1 + 0,10 = 1,10\nFator do 2º aumento: 1 + 0,20 = 1,20\n\nFator total = 1,10 × 1,20 = 1,32\n\nIsso significa aumento de 32% (não 30%!)\n\nVerificação: se o preço era 100\nApós 1º aumento: 100 × 1,10 = 110\nApós 2º aumento: 110 × 1,20 = 132\nAumento = 132 - 100 = 32%",
+        answer: "32%",
+      },
+    ],
+  },
+  "estatistica": {
+    title: "Estatística",
+    description: "Análise de dados, medidas de tendência central e dispersão",
+    percentage: 14,
+    isPremium: false,
+    estimatedTime: "2-3 horas",
+    questionsCount: 35,
+    relatedTopics: ["probabilidade", "porcentagem"],
+    theory: [
+      "**Média Aritmética**: É a soma de todos os valores dividida pela quantidade de valores. Média = (x₁ + x₂ + ... + xₙ) / n. A média é afetada por valores extremos (outliers). Para dados agrupados em tabela de frequência: Média = Σ(xi × fi) / Σfi, onde xi é o valor ou ponto médio e fi é a frequência.",
+      "**Média Ponderada**: Quando os valores têm pesos diferentes. Média = (x₁×p₁ + x₂×p₂ + ... + xₙ×pₙ) / (p₁ + p₂ + ... + pₙ). É muito usada no cálculo de notas escolares e índices econômicos.",
+      "**Mediana**: É o valor central de um conjunto ordenado. Passos: 1) Ordenar os dados; 2) Se n for ímpar: mediana = valor da posição (n+1)/2; 3) Se n for par: mediana = média dos valores nas posições n/2 e (n/2)+1. A mediana NÃO é afetada por valores extremos.",
+      "**Moda**: É o valor que mais se repete em um conjunto de dados. Um conjunto pode ser: amodal (nenhum valor se repete), unimodal (uma moda), bimodal (duas modas) ou multimodal (mais de duas modas). Em dados agrupados, identifica-se a classe modal (maior frequência).",
+      "**Desvio Padrão e Variância**: Medem a dispersão dos dados em relação à média. Variância (σ²) = Σ(xi - média)² / n. Desvio padrão (σ) = √Variância. Quanto maior o desvio padrão, mais espalhados estão os dados. Desvio padrão zero significa que todos os valores são iguais.",
+      "**Interpretação de Gráficos**: No ENEM, é fundamental saber ler: **Gráfico de barras** (comparação entre categorias), **Gráfico de setores** (partes de um todo, em %), **Gráfico de linhas** (variação ao longo do tempo), **Histograma** (distribuição de frequências em intervalos). Sempre observe: título, eixos, legendas e unidades.",
+      "**Amplitude**: É a diferença entre o maior e o menor valor do conjunto. Amplitude = valor máximo - valor mínimo. Indica a dispersão total dos dados, mas é muito sensível a valores extremos.",
+    ],
+    summary: [
+      "Média aritmética = soma dos valores / quantidade de valores",
+      "Média ponderada = Σ(valor × peso) / Σpesos",
+      "Mediana = valor central dos dados ordenados",
+      "Moda = valor mais frequente (pode haver mais de uma ou nenhuma)",
+      "Desvio padrão mede dispersão em relação à média",
+      "Amplitude = valor máximo - valor mínimo",
+      "Em gráficos: sempre verificar título, eixos, legendas e unidades",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "As idades de 5 alunos são: 15, 17, 16, 15, 17 anos. Determine a média, a mediana e a moda.",
+        solution: "Média:\nMédia = (15 + 17 + 16 + 15 + 17) / 5 = 80 / 5 = 16 anos\n\nMediana (ordenar primeiro):\nOrdenado: 15, 15, 16, 17, 17\nPosição central (5 elementos): (5+1)/2 = 3ª posição\nMediana = 16 anos\n\nModa:\nValores que mais se repetem: 15 e 17 (ambos aparecem 2 vezes)\nConjunto bimodal: Moda = 15 e 17 anos",
+        answer: "Média = 16 anos, Mediana = 16 anos, Modas = 15 e 17 anos",
+      },
+      {
+        year: 2022,
+        statement: "Em uma prova com 4 questões de pesos diferentes, um aluno tirou: Questão 1 (peso 2): nota 7; Questão 2 (peso 3): nota 8; Questão 3 (peso 3): nota 6; Questão 4 (peso 2): nota 9. Qual sua média ponderada?",
+        solution: "Média ponderada = Σ(nota × peso) / Σpesos\n\nNumerador:\n7×2 + 8×3 + 6×3 + 9×2\n= 14 + 24 + 18 + 18\n= 74\n\nDenominador (soma dos pesos):\n2 + 3 + 3 + 2 = 10\n\nMédia = 74 / 10 = 7,4",
+        answer: "7,4",
+      },
+      {
+        year: 2021,
+        statement: "Qual é a mediana do conjunto de dados: 3, 7, 2, 9, 5, 8?",
+        solution: "1º passo - Ordenar os dados:\n2, 3, 5, 7, 8, 9\n\n2º passo - Identificar a posição central:\nTemos 6 elementos (número par)\nPosições centrais: 6/2 = 3ª e (6/2)+1 = 4ª\n\n3º passo - Calcular a mediana:\n3º valor = 5\n4º valor = 7\nMediana = (5 + 7) / 2 = 6",
+        answer: "6",
+      },
+    ],
+  },
+  "funcoes": {
+    title: "Funções",
+    description: "Função afim, quadrática, exponencial e logarítmica",
+    percentage: 12,
+    isPremium: true,
+    estimatedTime: "4-5 horas",
+    questionsCount: 30,
+    relatedTopics: ["progressoes", "porcentagem"],
+    theory: [
+      "**Conceito de Função**: Uma função f: A → B é uma relação que associa cada elemento x do conjunto A (domínio) a um único elemento y do conjunto B (contradomínio). Notação: f(x) = y ou y = f(x). O conjunto de todos os valores de y que a função assume é chamado de imagem.",
+      "**Função Afim (1º Grau)**: f(x) = ax + b, onde a ≠ 0. O coeficiente 'a' é a taxa de variação (inclinação da reta). Se a > 0, função crescente; se a < 0, função decrescente. O coeficiente 'b' é o termo independente (onde a reta corta o eixo y). Raiz ou zero: x = -b/a.",
+      "**Função Quadrática (2º Grau)**: f(x) = ax² + bx + c, onde a ≠ 0. O gráfico é uma parábola. Se a > 0, concavidade para cima (ponto mínimo); se a < 0, concavidade para baixo (ponto máximo). Vértice: xv = -b/(2a), yv = -Δ/(4a), onde Δ = b² - 4ac. Raízes: x = (-b ± √Δ)/(2a).",
+      "**Análise do Discriminante (Δ)**: Δ > 0: duas raízes reais distintas; Δ = 0: duas raízes reais iguais (raiz dupla); Δ < 0: nenhuma raiz real (duas raízes complexas). O número de raízes indica quantas vezes a parábola cruza o eixo x.",
+      "**Função Exponencial**: f(x) = aˣ, onde a > 0 e a ≠ 1. Se a > 1, função crescente. Se 0 < a < 1, função decrescente. A função passa pelo ponto (0, 1) pois a⁰ = 1. Nunca toca o eixo x (assíntota horizontal). Aplicações: crescimento populacional, juros compostos, decaimento radioativo.",
+      "**Função Logarítmica**: f(x) = logₐ(x), onde a > 0, a ≠ 1 e x > 0. É a inversa da função exponencial. Se a > 1, função crescente. Se 0 < a < 1, função decrescente. Passa pelo ponto (1, 0) pois logₐ(1) = 0. Domínio: x > 0. Propriedades: logₐ(m×n) = logₐm + logₐn; logₐ(m/n) = logₐm - logₐn; logₐ(mⁿ) = n×logₐm.",
+      "**Gráficos e Transformações**: Deslocamentos verticais: f(x) + k desloca para cima (k > 0) ou para baixo (k < 0). Deslocamentos horizontais: f(x - h) desloca para direita (h > 0) ou esquerda (h < 0). Reflexão: -f(x) reflete em relação ao eixo x.",
+    ],
+    summary: [
+      "Função afim: f(x) = ax + b | Raiz: x = -b/a | a > 0 crescente, a < 0 decrescente",
+      "Função quadrática: f(x) = ax² + bx + c | Vértice: (-b/2a, -Δ/4a)",
+      "Fórmula de Bhaskara: x = (-b ± √Δ) / 2a, onde Δ = b² - 4ac",
+      "Δ > 0: 2 raízes | Δ = 0: 1 raiz (dupla) | Δ < 0: sem raízes reais",
+      "Exponencial: f(x) = aˣ | Passa por (0,1) | Sempre positiva",
+      "Logaritmo: f(x) = logₐx | Inversa da exponencial | Domínio: x > 0",
+      "Propriedades log: log(a×b) = log a + log b | log(a/b) = log a - log b",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Uma função do primeiro grau passa pelos pontos (0, 3) e (2, 7). Determine sua lei de formação e calcule f(5).",
+        solution: "A função afim é f(x) = ax + b\n\nPelo ponto (0, 3): f(0) = a×0 + b = 3, logo b = 3\n\nPelo ponto (2, 7): f(2) = a×2 + 3 = 7\n2a = 4\na = 2\n\nLei de formação: f(x) = 2x + 3\n\nCalculando f(5):\nf(5) = 2×5 + 3 = 10 + 3 = 13",
+        answer: "f(x) = 2x + 3 e f(5) = 13",
+      },
+      {
+        year: 2022,
+        statement: "Determine o valor máximo ou mínimo da função f(x) = -x² + 4x + 5.",
+        solution: "Identificando os coeficientes: a = -1, b = 4, c = 5\n\nComo a = -1 < 0, a parábola tem concavidade para baixo,\nlogo a função possui um valor MÁXIMO.\n\nCoordenada x do vértice:\nxv = -b/(2a) = -4/(2×(-1)) = -4/(-2) = 2\n\nCoordenada y do vértice (valor máximo):\nyv = f(2) = -(2)² + 4(2) + 5\nyv = -4 + 8 + 5 = 9",
+        answer: "Valor máximo = 9, quando x = 2",
+      },
+      {
+        year: 2021,
+        statement: "Resolva a equação exponencial: 2^(x+1) = 32",
+        solution: "Passo 1 - Escrever 32 como potência de 2:\n32 = 2⁵\n\nPasso 2 - Igualar as bases:\n2^(x+1) = 2⁵\n\nPasso 3 - Igualar os expoentes:\nx + 1 = 5\nx = 5 - 1\nx = 4\n\nVerificação: 2^(4+1) = 2⁵ = 32 ✓",
+        answer: "x = 4",
+      },
+    ],
+  },
+  "geometria-espacial": {
+    title: "Geometria Espacial",
+    description: "Volumes, áreas de superfície, prismas, pirâmides, cilindros e cones",
+    percentage: 10,
+    isPremium: true,
+    estimatedTime: "3-4 horas",
+    questionsCount: 25,
+    relatedTopics: ["geometria-plana", "trigonometria"],
+    theory: [
+      "**Poliedros**: São sólidos geométricos limitados por polígonos (faces). Elementos: vértices, arestas e faces. Relação de Euler: V + F = A + 2 (vértices + faces = arestas + 2). Poliedros regulares (Platônicos): tetraedro (4 faces), cubo (6 faces), octaedro (8 faces), dodecaedro (12 faces) e icosaedro (20 faces).",
+      "**Prismas**: Possuem duas bases paralelas e congruentes, e faces laterais retangulares (ou paralelogramos). Volume = Área da base × altura (V = Ab × h). Área lateral = perímetro da base × altura. Área total = Área lateral + 2 × Área da base. O cubo é um prisma quadrangular regular com todas as arestas iguais: V = a³.",
+      "**Pirâmides**: Possuem uma base poligonal e faces laterais triangulares que se encontram em um vértice (ápice). Volume = (1/3) × Área da base × altura (V = Ab × h / 3). A altura é a distância perpendicular do ápice à base. Apótema da pirâmide: altura de cada face triangular lateral.",
+      "**Cilindro**: Sólido de revolução gerado pela rotação de um retângulo. Volume = π × r² × h. Área lateral = 2π × r × h (planificação: retângulo). Área total = 2πr² + 2πrh = 2πr(r + h). O cilindro equilátero tem diâmetro igual à altura (d = h).",
+      "**Cone**: Sólido de revolução gerado pela rotação de um triângulo retângulo. Volume = (1/3) × π × r² × h. Área lateral = π × r × g (onde g é a geratriz). Área total = πr² + πrg = πr(r + g). Relação de Pitágoras: g² = r² + h².",
+      "**Esfera**: Volume = (4/3) × π × r³. Área da superfície = 4π × r². A esfera é o sólido com menor área superficial para um dado volume. Importantes: hemisfério (meia esfera), calota esférica (seção da esfera), fuso esférico.",
+      "**Troncos**: Formados pelo corte de pirâmides ou cones por um plano paralelo à base. Tronco de pirâmide: V = (h/3) × (Ab + AB + √(Ab × AB)). Tronco de cone: V = (πh/3) × (R² + r² + Rr), onde R é o raio da base maior e r é o raio da base menor.",
+    ],
+    summary: [
+      "Relação de Euler: V + F = A + 2 (poliedros convexos)",
+      "Prisma: V = Ab × h | Cubo: V = a³",
+      "Pirâmide: V = (Ab × h) / 3",
+      "Cilindro: V = πr²h | Área lateral = 2πrh",
+      "Cone: V = (πr²h) / 3 | Área lateral = πrg | g² = r² + h²",
+      "Esfera: V = (4πr³) / 3 | Área = 4πr²",
+      "Fator 1/3 aparece em pirâmides e cones (sólidos pontiagudos)",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Uma caixa d'água cilíndrica tem raio de 2 metros e altura de 3 metros. Qual o volume de água que ela pode armazenar? (Use π = 3,14)",
+        solution: "Volume do cilindro: V = π × r² × h\n\nDados: r = 2m, h = 3m, π = 3,14\n\nV = 3,14 × 2² × 3\nV = 3,14 × 4 × 3\nV = 3,14 × 12\nV = 37,68 m³\n\nComo 1 m³ = 1000 litros:\nV = 37.680 litros",
+        answer: "37,68 m³ ou 37.680 litros",
+      },
+      {
+        year: 2022,
+        statement: "Uma pirâmide de base quadrada tem lado da base igual a 6 cm e altura 4 cm. Calcule seu volume.",
+        solution: "Volume da pirâmide: V = (Ab × h) / 3\n\nÁrea da base (quadrado):\nAb = lado² = 6² = 36 cm²\n\nVolume:\nV = (36 × 4) / 3\nV = 144 / 3\nV = 48 cm³",
+        answer: "48 cm³",
+      },
+      {
+        year: 2021,
+        statement: "Um cone tem raio da base igual a 3 cm e altura 4 cm. Calcule a geratriz e o volume do cone. (Use π = 3)",
+        solution: "Geratriz (usando Pitágoras):\ng² = r² + h²\ng² = 3² + 4²\ng² = 9 + 16 = 25\ng = 5 cm\n\nVolume do cone:\nV = (π × r² × h) / 3\nV = (3 × 3² × 4) / 3\nV = (3 × 9 × 4) / 3\nV = 108 / 3\nV = 36 cm³",
+        answer: "Geratriz = 5 cm, Volume = 36 cm³",
+      },
+    ],
+  },
+  "probabilidade": {
+    title: "Probabilidade",
+    description: "Probabilidade simples, condicional e análise combinatória",
+    percentage: 9,
+    isPremium: true,
+    estimatedTime: "3-4 horas",
+    questionsCount: 22,
+    relatedTopics: ["estatistica", "razao-proporcao"],
+    theory: [
+      "**Conceito de Probabilidade**: Probabilidade é a chance de um evento ocorrer. P(E) = número de casos favoráveis / número de casos possíveis. A probabilidade varia de 0 (impossível) a 1 (certo). P(E) + P(não E) = 1. Espaço amostral (S) é o conjunto de todos os resultados possíveis.",
+      "**Experimentos Aleatórios Clássicos**: Dado de 6 faces: P(número par) = 3/6 = 1/2. Moeda: P(cara) = 1/2. Baralho de 52 cartas: 4 naipes (13 cartas cada), P(carta de copas) = 13/52 = 1/4. Urna com bolas coloridas: probabilidade proporcional à quantidade de cada cor.",
+      "**Eventos Independentes**: Dois eventos são independentes quando a ocorrência de um não afeta a probabilidade do outro. P(A e B) = P(A) × P(B). Exemplo: lançar uma moeda e um dado são eventos independentes.",
+      "**Eventos Mutuamente Exclusivos**: Dois eventos são mutuamente exclusivos quando não podem ocorrer simultaneamente. P(A ou B) = P(A) + P(B). Exemplo: ao lançar um dado, sair 3 ou sair 5 são eventos mutuamente exclusivos.",
+      "**Eventos Não Exclusivos**: Quando os eventos podem ocorrer simultaneamente. P(A ou B) = P(A) + P(B) - P(A e B). O termo P(A e B) é subtraído para não contar duas vezes os casos em que ambos ocorrem.",
+      "**Probabilidade Condicional**: P(A|B) = P(A e B) / P(B). É a probabilidade de A ocorrer, dado que B já ocorreu. Exemplo: probabilidade de tirar um ás, sabendo que a carta é vermelha.",
+      "**Análise Combinatória Básica**: Permutação: arranjo de n elementos distintos: Pn = n!. Arranjo: escolher k elementos de n, importando a ordem: A(n,k) = n!/(n-k)!. Combinação: escolher k elementos de n, sem importar a ordem: C(n,k) = n!/[k!(n-k)!].",
+    ],
+    summary: [
+      "P(E) = casos favoráveis / casos possíveis",
+      "0 ≤ P(E) ≤ 1 | P(E) + P(não E) = 1",
+      "Eventos independentes: P(A e B) = P(A) × P(B)",
+      "Eventos exclusivos: P(A ou B) = P(A) + P(B)",
+      "Eventos não exclusivos: P(A ou B) = P(A) + P(B) - P(A e B)",
+      "Probabilidade condicional: P(A|B) = P(A e B) / P(B)",
+      "Combinação C(n,k) = n! / [k!(n-k)!]",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Ao lançar um dado de 6 faces, qual a probabilidade de obter um número primo?",
+        solution: "Espaço amostral: S = {1, 2, 3, 4, 5, 6}\nTotal de casos possíveis = 6\n\nNúmeros primos: {2, 3, 5}\nCasos favoráveis = 3\n\nP(número primo) = 3/6 = 1/2 = 50%",
+        answer: "1/2 ou 50%",
+      },
+      {
+        year: 2022,
+        statement: "Uma urna contém 4 bolas vermelhas e 6 bolas azuis. Retira-se uma bola ao acaso. Qual a probabilidade de ser vermelha?",
+        solution: "Total de bolas: 4 + 6 = 10 bolas\n\nCasos favoráveis (bolas vermelhas): 4\nCasos possíveis (total de bolas): 10\n\nP(vermelha) = 4/10 = 2/5 = 0,4 = 40%",
+        answer: "2/5 ou 40%",
+      },
+      {
+        year: 2021,
+        statement: "Uma moeda é lançada 3 vezes. Qual a probabilidade de obter exatamente 2 caras?",
+        solution: "Espaço amostral de 3 lançamentos: 2³ = 8 resultados\n\nResultados com exatamente 2 caras:\nCCK, CKC, KCC (C = cara, K = coroa)\nCasos favoráveis = 3\n\nOU usando combinação:\nC(3,2) = 3!/(2!×1!) = 3 maneiras de escolher 2 posições para cara\n\nP(2 caras) = 3/8",
+        answer: "3/8 ou 37,5%",
+      },
+    ],
+  },
+  "razao-proporcao": {
+    title: "Razão e Proporção",
+    description: "Regra de três simples e composta, escalas e grandezas proporcionais",
+    percentage: 8,
+    isPremium: true,
+    estimatedTime: "2-3 horas",
+    questionsCount: 20,
+    relatedTopics: ["porcentagem", "geometria-plana"],
+    theory: [
+      "**Razão**: É o quociente entre dois números, indicando quantas vezes um contém o outro. A razão de a para b é escrita como a:b ou a/b (b ≠ 0). Exemplo: se há 3 meninos e 2 meninas, a razão meninos/meninas = 3/2.",
+      "**Proporção**: É a igualdade entre duas razões. a/b = c/d (lê-se: a está para b assim como c está para d). Propriedade fundamental: a × d = b × c (produto dos meios = produto dos extremos).",
+      "**Grandezas Diretamente Proporcionais**: Quando uma aumenta, a outra aumenta na mesma proporção (ou ambas diminuem). Exemplo: quantidade de produtos × preço total, velocidade constante × distância percorrida. Nas colunas da regra de três, as setas apontam para o mesmo sentido.",
+      "**Grandezas Inversamente Proporcionais**: Quando uma aumenta, a outra diminui na mesma proporção. Exemplo: velocidade × tempo (para mesma distância), número de trabalhadores × tempo para completar uma obra. Nas colunas da regra de três, as setas apontam para sentidos opostos.",
+      "**Regra de Três Simples**: Usada quando há duas grandezas proporcionais. Passos: 1) Identificar as grandezas; 2) Verificar se são direta ou inversamente proporcionais; 3) Montar a proporção; 4) Resolver. Se inversamente proporcionais, inverter uma das razões antes de resolver.",
+      "**Regra de Três Composta**: Usada quando há três ou mais grandezas relacionadas. Passos: 1) Identificar todas as grandezas; 2) Colocar na mesma coluna grandezas de mesma natureza; 3) Analisar a relação de cada grandeza com a incógnita; 4) Multiplicar as razões conforme as relações.",
+      "**Escalas**: Escala = medida no desenho / medida real. Escala 1:100 significa que 1 cm no desenho corresponde a 100 cm (1 m) na realidade. Para converter: medida real = medida no desenho × denominador da escala. Muito usado em mapas e plantas arquitetônicas.",
+    ],
+    summary: [
+      "Razão de a para b: a/b ou a:b",
+      "Proporção: a/b = c/d → a×d = b×c",
+      "Diretamente proporcionais: aumenta uma, aumenta a outra",
+      "Inversamente proporcionais: aumenta uma, diminui a outra",
+      "Regra de três simples: duas grandezas proporcionais",
+      "Regra de três composta: três ou mais grandezas",
+      "Escala = desenho/real | 1:100 → 1cm = 1m real",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Se 5 operários fazem uma obra em 12 dias, em quantos dias 10 operários farão a mesma obra, trabalhando no mesmo ritmo?",
+        solution: "Grandezas: operários × dias\nSão inversamente proporcionais (mais operários, menos dias)\n\n5 operários → 12 dias\n10 operários → x dias\n\nComo são inversamente proporcionais:\n5 × 12 = 10 × x\n60 = 10x\nx = 6 dias",
+        answer: "6 dias",
+      },
+      {
+        year: 2022,
+        statement: "Em um mapa de escala 1:50.000, a distância entre duas cidades é de 8 cm. Qual a distância real entre elas em quilômetros?",
+        solution: "Escala 1:50.000 significa:\n1 cm no mapa = 50.000 cm na realidade\n\nDistância no mapa: 8 cm\nDistância real = 8 × 50.000 = 400.000 cm\n\nConvertendo para km:\n400.000 cm = 4.000 m = 4 km",
+        answer: "4 km",
+      },
+      {
+        year: 2021,
+        statement: "Para pintar 150 m² de parede, são necessários 3 pintores trabalhando 5 horas. Quantas horas serão necessárias para que 5 pintores pintem 200 m² de parede?",
+        solution: "Grandezas: área, pintores, horas\n\nÁrea × Horas: diretamente proporcionais (mais área, mais horas)\nPintores × Horas: inversamente proporcionais (mais pintores, menos horas)\n\n150 m² → 3 pintores → 5 horas\n200 m² → 5 pintores → x horas\n\n(150/200) × (3/5)⁻¹ = 5/x\n(150/200) × (5/3) = 5/x\n(150×5)/(200×3) = 5/x\n750/600 = 5/x\n1,25 = 5/x\nx = 5/1,25 = 4 horas",
+        answer: "4 horas",
+      },
+    ],
+  },
+  "algebra": {
+    title: "Álgebra",
+    description: "Equações, inequações, sistemas lineares e matrizes",
+    percentage: 7,
+    isPremium: true,
+    estimatedTime: "3-4 horas",
+    questionsCount: 18,
+    relatedTopics: ["funcoes", "progressoes"],
+    theory: [
+      "**Equações do 1º Grau**: ax + b = 0 (a ≠ 0). Solução: x = -b/a. Para resolver: isolar a incógnita passando termos para o outro lado (invertendo a operação). Exemplo: 3x + 6 = 15 → 3x = 9 → x = 3.",
+      "**Equações do 2º Grau**: ax² + bx + c = 0 (a ≠ 0). Fórmula de Bhaskara: x = (-b ± √Δ)/(2a), onde Δ = b² - 4ac. Soma das raízes: S = -b/a. Produto das raízes: P = c/a. Estas relações (Girard) permitem resolver problemas sem calcular as raízes.",
+      "**Inequações**: Desigualdades com incógnitas. Regra importante: ao multiplicar ou dividir por número negativo, inverte-se o sinal da desigualdade. Exemplo: -2x > 6 → x < -3. A solução é um intervalo ou união de intervalos.",
+      "**Sistemas Lineares 2×2**: Duas equações com duas incógnitas. Métodos de resolução: **Substituição** (isolar uma variável e substituir na outra), **Adição** (somar as equações eliminando uma variável), **Comparação** (igualar expressões de uma mesma variável).",
+      "**Classificação de Sistemas**: **Sistema Possível e Determinado (SPD)**: solução única (retas concorrentes). **Sistema Possível e Indeterminado (SPI)**: infinitas soluções (retas coincidentes). **Sistema Impossível (SI)**: nenhuma solução (retas paralelas). A classificação pode ser feita comparando os coeficientes.",
+      "**Matrizes**: Tabela de números organizados em linhas e colunas. Matriz m×n tem m linhas e n colunas. Tipos especiais: matriz quadrada (m=n), matriz identidade (1s na diagonal, 0s no resto), matriz nula (todos zeros), matriz transposta (troca linhas por colunas).",
+      "**Operações com Matrizes**: Soma/subtração: elemento a elemento (mesma ordem). Multiplicação por escalar: multiplica cada elemento. Multiplicação de matrizes: A(m×n) × B(n×p) = C(m×p). O elemento cij é o produto da linha i de A pela coluna j de B. Atenção: AB ≠ BA em geral.",
+    ],
+    summary: [
+      "Equação 1º grau: ax + b = 0 → x = -b/a",
+      "Equação 2º grau: x = (-b ± √Δ)/(2a) | Δ = b² - 4ac",
+      "Relações de Girard: Soma = -b/a | Produto = c/a",
+      "Inequação: multiplicar/dividir por negativo inverte o sinal",
+      "Sistema 2×2: substituição, adição ou comparação",
+      "Matriz A(m×n): m linhas, n colunas",
+      "Multiplicação de matrizes: (m×n) × (n×p) = (m×p)",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Resolva o sistema: { x + y = 10 ; x - y = 4 }",
+        solution: "Método da Adição:\n\nSomando as duas equações:\n(x + y) + (x - y) = 10 + 4\n2x = 14\nx = 7\n\nSubstituindo x = 7 na 1ª equação:\n7 + y = 10\ny = 3\n\nVerificação:\n7 + 3 = 10 ✓\n7 - 3 = 4 ✓",
+        answer: "x = 7 e y = 3",
+      },
+      {
+        year: 2022,
+        statement: "A soma de dois números é 15 e o produto é 56. Quais são esses números?",
+        solution: "Sejam x e y os números.\nx + y = 15 (soma)\nx × y = 56 (produto)\n\nPelas relações de Girard, x e y são raízes de:\nt² - (soma)t + produto = 0\nt² - 15t + 56 = 0\n\nUsando Bhaskara:\nΔ = 225 - 224 = 1\nt = (15 ± 1)/2\nt = 8 ou t = 7\n\nOs números são 7 e 8.",
+        answer: "7 e 8",
+      },
+      {
+        year: 2021,
+        statement: "Resolva a inequação: 3x - 5 ≤ 2x + 1",
+        solution: "3x - 5 ≤ 2x + 1\n\nPassando 2x para a esquerda:\n3x - 2x - 5 ≤ 1\nx - 5 ≤ 1\n\nPassando -5 para a direita:\nx ≤ 1 + 5\nx ≤ 6\n\nSolução: x ∈ (-∞, 6] ou x ≤ 6",
+        answer: "x ≤ 6",
+      },
+    ],
+  },
+  "progressoes": {
+    title: "Progressões",
+    description: "Progressão aritmética (PA) e progressão geométrica (PG)",
+    percentage: 4,
+    isPremium: true,
+    estimatedTime: "2-3 horas",
+    questionsCount: 12,
+    relatedTopics: ["funcoes", "algebra"],
+    theory: [
+      "**Progressão Aritmética (PA)**: Sequência onde cada termo, a partir do segundo, é igual ao anterior somado a uma constante r (razão). Exemplo: (2, 5, 8, 11, ...) tem razão r = 3. A razão pode ser positiva (PA crescente), negativa (PA decrescente) ou zero (PA constante).",
+      "**Fórmula do Termo Geral da PA**: an = a1 + (n-1)×r, onde an é o n-ésimo termo, a1 é o primeiro termo, n é a posição e r é a razão. Esta fórmula permite encontrar qualquer termo conhecendo o primeiro termo e a razão.",
+      "**Soma dos Termos da PA**: Sn = (a1 + an)×n/2 ou Sn = n×[2a1 + (n-1)r]/2. A primeira forma é útil quando conhecemos o primeiro e o último termo. A segunda é útil quando conhecemos o primeiro termo e a razão.",
+      "**Progressão Geométrica (PG)**: Sequência onde cada termo, a partir do segundo, é igual ao anterior multiplicado por uma constante q (razão). Exemplo: (2, 6, 18, 54, ...) tem razão q = 3. A razão é q = an/an-1.",
+      "**Fórmula do Termo Geral da PG**: an = a1 × q^(n-1), onde an é o n-ésimo termo, a1 é o primeiro termo, n é a posição e q é a razão. A PG cresce exponencialmente se |q| > 1 e decresce se |q| < 1.",
+      "**Soma dos Termos da PG Finita**: Sn = a1×(q^n - 1)/(q - 1) para q ≠ 1. Se q = 1, todos os termos são iguais e Sn = n×a1. Para q negativo, os termos alternam de sinal.",
+      "**Soma da PG Infinita**: Se |q| < 1, a PG infinita converge e sua soma é S = a1/(1 - q). Exemplo: 1 + 1/2 + 1/4 + 1/8 + ... = 1/(1 - 1/2) = 2. Se |q| ≥ 1, a soma diverge (não existe soma finita).",
+    ],
+    summary: [
+      "PA: an = a1 + (n-1)r | r = an - an-1",
+      "Soma PA: Sn = (a1 + an)n/2",
+      "PG: an = a1 × q^(n-1) | q = an/an-1",
+      "Soma PG finita: Sn = a1(q^n - 1)/(q - 1)",
+      "Soma PG infinita (|q| < 1): S = a1/(1 - q)",
+      "PA: crescimento linear | PG: crescimento exponencial",
+      "Juros simples → PA | Juros compostos → PG",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Em uma PA, o primeiro termo é 3 e a razão é 4. Qual é o décimo termo?",
+        solution: "Fórmula do termo geral da PA:\nan = a1 + (n-1)×r\n\nDados: a1 = 3, r = 4, n = 10\n\na10 = 3 + (10-1)×4\na10 = 3 + 9×4\na10 = 3 + 36\na10 = 39",
+        answer: "39",
+      },
+      {
+        year: 2022,
+        statement: "Calcule a soma dos 20 primeiros números naturais ímpares positivos.",
+        solution: "Números ímpares: 1, 3, 5, 7, 9, ...\nÉ uma PA com a1 = 1 e r = 2\n\nPrimeiro, encontrar o 20º termo:\na20 = 1 + (20-1)×2 = 1 + 38 = 39\n\nSoma dos 20 termos:\nS20 = (a1 + a20)×n/2\nS20 = (1 + 39)×20/2\nS20 = 40×10 = 400\n\n(Curiosidade: a soma dos n primeiros ímpares é sempre n²)",
+        answer: "400",
+      },
+      {
+        year: 2021,
+        statement: "Uma bola é solta de uma altura de 2 metros. A cada quique, ela atinge 3/4 da altura anterior. Qual a altura atingida no 3º quique?",
+        solution: "É uma PG com:\na1 = 2 (altura inicial após 1º quique não conta)\nq = 3/4\n\nAltura após 1º quique: 2 × (3/4) = 1,5 m\nAltura após 2º quique: 1,5 × (3/4) = 1,125 m\nAltura após 3º quique: 1,125 × (3/4) = 0,84375 m\n\nOu diretamente:\nAltura no 3º quique = 2 × (3/4)³\n= 2 × 27/64\n= 54/64 = 27/32 ≈ 0,84 m",
+        answer: "27/32 m ou aproximadamente 0,84 m",
+      },
+    ],
+  },
+  "trigonometria": {
+    title: "Trigonometria",
+    description: "Razões trigonométricas, lei dos senos e cossenos, círculo trigonométrico",
+    percentage: 3,
+    isPremium: true,
+    estimatedTime: "3-4 horas",
+    questionsCount: 10,
+    relatedTopics: ["geometria-plana", "funcoes"],
+    theory: [
+      "**Razões Trigonométricas no Triângulo Retângulo**: Em um triângulo retângulo, para um ângulo agudo θ: **Seno**: sen(θ) = cateto oposto / hipotenusa. **Cosseno**: cos(θ) = cateto adjacente / hipotenusa. **Tangente**: tan(θ) = cateto oposto / cateto adjacente = sen(θ)/cos(θ).",
+      "**Ângulos Notáveis**: Memorize os valores de 30°, 45° e 60°:\n• sen(30°) = 1/2, cos(30°) = √3/2, tan(30°) = √3/3\n• sen(45°) = √2/2, cos(45°) = √2/2, tan(45°) = 1\n• sen(60°) = √3/2, cos(60°) = 1/2, tan(60°) = √3\nDica: sen e cos de 30° e 60° são trocados.",
+      "**Relação Fundamental**: sen²(θ) + cos²(θ) = 1. Esta identidade é válida para qualquer ângulo e é muito útil para simplificar expressões ou encontrar um valor conhecendo o outro. Outras relações: 1 + tan²(θ) = sec²(θ) e 1 + cot²(θ) = csc²(θ).",
+      "**Círculo Trigonométrico**: Circunferência de raio 1 centrada na origem. Para um ângulo θ, o ponto (cos θ, sen θ) está na circunferência. No eixo x: cos θ. No eixo y: sen θ. O círculo divide-se em 4 quadrantes, cada um com sinais específicos para seno e cosseno.",
+      "**Sinais nos Quadrantes**: 1º quadrante (0° a 90°): sen > 0, cos > 0, tan > 0. 2º quadrante (90° a 180°): sen > 0, cos < 0, tan < 0. 3º quadrante (180° a 270°): sen < 0, cos < 0, tan > 0. 4º quadrante (270° a 360°): sen < 0, cos > 0, tan < 0.",
+      "**Lei dos Senos**: Em qualquer triângulo ABC: a/sen(A) = b/sen(B) = c/sen(C) = 2R, onde R é o raio da circunferência circunscrita. Útil quando conhecemos dois ângulos e um lado, ou dois lados e o ângulo oposto a um deles.",
+      "**Lei dos Cossenos**: a² = b² + c² - 2bc×cos(A). Generaliza o Teorema de Pitágoras para qualquer triângulo. Útil quando conhecemos três lados (para encontrar ângulos) ou dois lados e o ângulo entre eles (para encontrar o terceiro lado).",
+    ],
+    summary: [
+      "sen = oposto/hipotenusa | cos = adjacente/hipotenusa | tan = oposto/adjacente",
+      "sen²θ + cos²θ = 1 (relação fundamental)",
+      "Ângulos notáveis: sen(30°)=1/2, sen(45°)=√2/2, sen(60°)=√3/2",
+      "Círculo trigonométrico: raio 1, ponto (cos θ, sen θ)",
+      "Lei dos Senos: a/senA = b/senB = c/senC",
+      "Lei dos Cossenos: a² = b² + c² - 2bc×cosA",
+      "Sinais: 1º quadrante tudo positivo, depois segue a regra",
+    ],
+    solvedExamples: [
+      {
+        year: 2023,
+        statement: "Em um triângulo retângulo, a hipotenusa mede 10 cm e um dos catetos mede 6 cm. Qual o seno do ângulo oposto ao cateto de 6 cm?",
+        solution: "Dados:\nHipotenusa = 10 cm\nCateto oposto ao ângulo θ = 6 cm\n\nSeno = cateto oposto / hipotenusa\n\nsen(θ) = 6/10 = 3/5 = 0,6",
+        answer: "sen(θ) = 3/5 ou 0,6",
+      },
+      {
+        year: 2022,
+        statement: "Calcule o valor de sen(60°) × cos(30°) + sen(30°) × cos(60°).",
+        solution: "Valores dos ângulos notáveis:\nsen(60°) = √3/2\ncos(30°) = √3/2\nsen(30°) = 1/2\ncos(60°) = 1/2\n\nSubstituindo:\nsen(60°)×cos(30°) + sen(30°)×cos(60°)\n= (√3/2)×(√3/2) + (1/2)×(1/2)\n= 3/4 + 1/4\n= 4/4 = 1\n\n(Obs: Esta é a fórmula sen(60°+30°) = sen(90°) = 1)",
+        answer: "1",
+      },
+      {
+        year: 2021,
+        statement: "Um triângulo tem lados medindo 5 cm, 7 cm e 8 cm. Usando a lei dos cossenos, encontre o cosseno do maior ângulo.",
+        solution: "O maior ângulo é oposto ao maior lado (8 cm).\nSejam: a = 8, b = 5, c = 7, e A é o ângulo oposto a 'a'.\n\nLei dos Cossenos:\na² = b² + c² - 2bc×cos(A)\n64 = 25 + 49 - 2×5×7×cos(A)\n64 = 74 - 70×cos(A)\n70×cos(A) = 74 - 64\n70×cos(A) = 10\ncos(A) = 10/70 = 1/7",
+        answer: "cos(A) = 1/7",
+      },
+    ],
+  },
+};
+
+export const getTopicById = (id: string): TopicContent | null => {
+  return topicsContent[id] || null;
+};
+
+export const getAllTopicIds = (): string[] => {
+  return Object.keys(topicsContent);
+};
